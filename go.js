@@ -12,7 +12,7 @@
   function tryOnce() {
     current().then(function (j) {
       if (!j.url) throw 0;
-      return fetch(j.url + "/deck", { mode: "no-cors", cache: "no-store" }).then(function () { location.replace(j.url + path); });
+      return fetch(j.url + "/deck", { mode: "no-cors", cache: "no-store" }).then(function () { location.replace(j.url + path + location.search); });
     }).catch(function () {
       msg.textContent = "The lecture app is not open right now. It opens shortly before class (Tue 1 Dec, 3:30 pm). Keep this page open: it moves you there by itself.";
       setTimeout(tryOnce, 10000);
